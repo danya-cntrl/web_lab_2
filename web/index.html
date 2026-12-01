@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Лабораторная работа №2</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="scripts.js" defer></script>
+</head>
+
+<body>
+    <header>
+        <h1>Лабораторная работа №2</h1>
+        <p>Чечель Даниил Алексеевич</p>
+        <p>Группа P3214  Вариант 10753</p>
+    </header>
+
+    <main>
+        <section class="graph">
+            <h2>График</h2>
+            <canvas id="plane" width="520" height="520" aria-label="Область попадания и проверенные точки">
+                Результаты проверок доступны в таблице.
+            </canvas>
+        </section>
+
+        <section class="input">
+            <h2>Ввод данных</h2>
+            <form id="dataForm" action="/check" method="get" novalidate>
+                <fieldset>
+                    <legend>Переменная X</legend>
+                    <div class="choices" id="xChoices">
+                        <button type="button" value="-5" aria-pressed="false">-5</button>
+                        <button type="button" value="-4" aria-pressed="false">-4</button>
+                        <button type="button" value="-3" aria-pressed="false">-3</button>
+                        <button type="button" value="-2" aria-pressed="false">-2</button>
+                        <button type="button" value="-1" aria-pressed="false">-1</button>
+                        <button type="button" value="0" aria-pressed="false">0</button>
+                        <button type="button" value="1" aria-pressed="false">1</button>
+                        <button type="button" value="2" aria-pressed="false">2</button>
+                        <button type="button" value="3" aria-pressed="false">3</button>
+                    </div>
+                    <input type="hidden" name="x" id="x">
+                    <p class="error" id="errorX" role="alert"></p>
+                </fieldset>
+
+                <label for="y">Переменная Y (-5 &lt; Y &lt; 3)</label>
+                <input type="text" name="y" id="y" inputmode="decimal" aria-describedby="errorY" required>
+                <p class="error" id="errorY" role="alert"></p>
+
+                <fieldset>
+                    <legend>Переменная R</legend>
+                    <div class="choices">
+                        <label><input type="radio" name="r" value="1"> 1</label>
+                        <label><input type="radio" name="r" value="1.5"> 1,5</label>
+                        <label><input type="radio" name="r" value="2" checked> 2</label>
+                        <label><input type="radio" name="r" value="2.5"> 2,5</label>
+                        <label><input type="radio" name="r" value="3"> 3</label>
+                    </div>
+                </fieldset>
+
+                <button type="submit" id="submitButton" disabled>Проверить</button>
+                <p class="error" id="requestError" role="alert"></p>
+            </form>
+        </section>
+
+        <section class="results">
+            <h2>Результаты</h2>
+            <button type="button" id="clearButton" disabled>Очистить таблицу</button>
+            <p class="error" id="clearError" role="alert"></p>
+            <p id="historyStatus" role="status">Загрузка истории</p>
+            <div class="table-wrap">
+                <table id="resultsTable">
+                    <thead>
+                        <tr>
+                            <th scope="col">X</th>
+                            <th scope="col">Y</th>
+                            <th scope="col">R</th>
+                            <th scope="col">Результат</th>
+                            <th scope="col">Дата и время</th>
+                            <th scope="col">Обработка, мс</th>
+                        </tr>
+                    </thead>
+                    <tbody></tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+</body>
+</html>

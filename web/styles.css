@@ -1,0 +1,135 @@
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    color: #162437;
+    background: #f2f5f9;
+}
+
+header {
+    padding: 2% 4%;
+    color: #fff;
+    background: #2b4a7a;
+    font-family: cursive;
+    font-size: 18px;
+}
+
+header h1,
+header p {
+    margin: 0 0 6px;
+}
+
+main {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    gap: 20px;
+    max-width: 1080px;
+    margin: 0 auto;
+    padding: 3% 4%;
+}
+
+main > section {
+    flex: 1 1 300px;
+    min-width: 0;
+    padding: 3%;
+    background: #fff;
+    border-radius: 8px;
+}
+
+main > .results {
+    flex-basis: 100%;
+}
+
+section > h2 {
+    margin-top: 0;
+}
+
+#plane {
+    display: block;
+    box-sizing: border-box;
+    max-width: 100%;
+    height: auto;
+    border: 1px solid #d5deeb;
+}
+
+.graph p {
+    margin-bottom: 0;
+}
+
+fieldset {
+    margin: 0 0 4%;
+    padding: 3%;
+    border: 1px solid #d5deeb;
+}
+
+.choices {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+}
+
+input[type="text"] {
+    box-sizing: border-box;
+    width: 100%;
+    margin: 2% 0;
+    padding: 3%;
+    border: 1px solid #8494aa;
+    border-radius: 4px;
+    font: inherit;
+}
+
+button {
+    padding: 8px 12px;
+    border: 1px solid #2b4a7a;
+    border-radius: 4px;
+    color: #2b4a7a;
+    background: #fff;
+    font: inherit;
+    cursor: pointer;
+}
+
+button[aria-pressed="true"],
+button[type="submit"] {
+    color: #fff;
+    background: #2b4a7a;
+}
+
+#clearButton {
+    margin-bottom: 12px;
+}
+
+button:disabled {
+    opacity: 0.6;
+    cursor: default;
+}
+
+.error {
+    margin: 2% 0 4%;
+    color: #a11818;
+}
+
+.error:empty,
+#historyStatus:empty {
+    display: none;
+}
+
+.table-wrap {
+    overflow-x: auto;
+}
+
+#resultsTable {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+#resultsTable th,
+#resultsTable td {
+    border: 1px solid #d5deeb;
+    padding: 10px;
+    text-align: center;
+}
+
+#resultsTable th {
+    background: #eff4fb;
+}
