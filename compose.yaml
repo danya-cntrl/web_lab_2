@@ -1,0 +1,12 @@
+services:
+  backend:
+    build: .
+
+  apache:
+    image: httpd:2.4
+    command: ["httpd-foreground", "-c", "Include conf/fastcgi.conf"]
+    ports:
+      - "8080:80"
+    volumes:
+      - ./web:/usr/local/apache2/htdocs:ro
+      - ./apache/fastcgi.conf:/usr/local/apache2/conf/fastcgi.conf:ro
