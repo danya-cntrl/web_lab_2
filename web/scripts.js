@@ -13,9 +13,13 @@ const clearButton = document.getElementById('clearButton');
 const clearError = document.getElementById('clearError');
 const errorX = document.getElementById('errorX');
 const errorY = document.getElementById('errorY');
+const errorR = document.getElementById('errorR');
 const requestError = document.getElementById('requestError');
 const historyStatus = document.getElementById('historyStatus');
 const tbody = document.querySelector('#resultsTable tbody');
+
+const allowedX = ['-5', '-4', '-3', '-2', '-1', '0', '1', '2', '3'];
+const allowedR = ['1', '1.5', '2', '2.5', '3'];
 
 let results = [];
 
@@ -89,9 +93,11 @@ function drawPoint(result) {
 }
 
 function drawGraph() {
-    const r = Number(form.elements.r.value);
+    const r = form.elements.r.value;
     ctx.clearRect(0, 0, canvas.width, canvas.height);
-    drawArea(r);
+    if (allowedR.includes(r)) {
+        drawArea(Number(r));
+    }
     drawAxes();
     results.forEach(drawPoint);
 }
@@ -169,20 +175,25 @@ async function checkPoint(event) {
 
     errorX.textContent = '';
     errorY.textContent = '';
+    errorR.textContent = '';
     requestError.textContent = '';
 
     const yText = yInput.value.trim();
     const y = Number(yText.replace(',', '.'));
 
-    if (xInput.value === '') {
-        errorX.textContent = 'Выберите X.';
+    if (!allowedX.includes(xInput.value)) {
+        errorX.textContent = 'Выберите X из списка.';
     }
 
     if (!/^-?\d+([.,]\d+)?$/.test(yText) || !(y > -5 && y < 3)) {
-        errorY.textContent = 'Введите число строго между −5 и 3.';
+        errorY.textContent = 'Введите число строго между -5 и 3.';
     }
 
-    if (errorX.textContent || errorY.textContent) return;
+    if (!allowedR.includes(form.elements.r.value)) {
+        errorR.textContent = 'Выберите R из списка.';
+    }
+
+    if (errorX.textContent || errorY.textContent || errorR.textContent) return;
 
     const params = new URLSearchParams(new FormData(form));
     params.set('y', yText);
@@ -207,7 +218,10 @@ async function checkPoint(event) {
 
 xButtons.forEach(button => button.addEventListener('click', selectX));
 form.querySelectorAll('input[name="r"]').forEach(radio => {
-    radio.addEventListener('change', drawGraph);
+    radio.addEventListener('change', function() {
+        errorR.textContent = '';
+        drawGraph();
+    });
 });
 form.addEventListener('submit', checkPoint);
 clearButton.addEventListener('click', clearHistory);
